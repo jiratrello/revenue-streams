@@ -9,11 +9,37 @@ body {
   padding: 0 1rem; /* a little breathing room on small screens */
 }
 
+.content p {
+  overflow-wrap: anywhere; /* let very long dash runs wrap instead of overflowing */
+}
+
 .red {
   color: red;
 }
 
-.content p {
-  white-space: pre-wrap; /* keep extra spaces/tabs between words exactly as written in the HTML */
-  overflow-wrap: anywhere; /* let very long dash runs wrap instead of overflowing */
+.rainbow {
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  display: inline-block;
+  white-space: pre; /* keeps spaces from collapsing if you wrap a space */
+  color: #f00;
+  animation:
+    rainbow-hue 3s linear infinite,
+    bob 1.5s ease-in-out infinite;
+  animation-delay:
+    calc(var(--i) * 0.15s - 1000s), /*rainbow-hue*/
+    calc(var(--i) * 0.1s - 1000s); /*bob*/
+}
+
+@keyframes rainbow-hue {
+  from  { filter: hue-rotate(0deg); }
+  to    { filter: hue-rotate(360deg); }
+}
+
+@keyframes bob {
+  0%, 100%  { transform: translateY(0); }
+  50%       { transform: translateY(-0.15em); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow { animation: none; }
 }
