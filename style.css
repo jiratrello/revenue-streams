@@ -23,7 +23,7 @@ body {
   white-space: pre; /* keeps spaces from collapsing if you wrap a space */
   color: #f00;
   animation:
-    rainbow-hue 3s linear infinite,
+    rainbow-hue 1s linear infinite,
     bob 1.5s ease-in-out infinite;
   animation-delay:
     calc(var(--i) * 0.15s - 1000s), /*rainbow-hue*/
@@ -31,8 +31,13 @@ body {
 }
 
 @keyframes rainbow-hue {
-  from  { filter: hue-rotate(0deg); }
-  to    { filter: hue-rotate(360deg); }
+  0%      { color: #f00; } /* red */
+  16.67%  { color: #ff0; } /* yellow */
+  33.33%  { color: #0f0; } /* green */
+  50%     { color: #0ff; } /* cyan */
+  66.67%  { color: #00f; } /* blue */
+  83.33%  { color: #f0f; } /* magenta */
+  100%    { color: #f00; } /* back to red */
 }
 
 @keyframes bob {
@@ -42,4 +47,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .rainbow { animation: none; }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
