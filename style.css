@@ -1,12 +1,18 @@
 body {
-  background-color: lightpink;
+  background: lightpink url(assets/images/eden_bg.jpg) center / cover no-repeat fixed;
   color: black;
 }
 
 .content {
   max-width: 650px;
   margin: 0 auto;
+  border: 32px solid transparent;
+  border-width: 80px 190px 115px 40px;
+  border-image: url(assets/images/border.png) 80 190 115 40 round;
+  background-color: #d0b4cb;
+  background-clip: padding-box; /* stop the colour at the inner edge of the border */
   padding: 0 1rem; /* a little breathing room on small screens */
+  line-height: 1.55;
 }
 
 .content p {
@@ -55,6 +61,43 @@ img {
   object-fit: contain;
 }
 
+@font-face {
+  font-family: "Trickster";
+  src: url("assets/fonts/Trickster-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Daubenton";
+  src: url("assets/fonts/daubentonwebfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1 { 
+  font-family: "Trickster", serif;
+  text-align: center;
+ }
+
+ h2 {
+  font-family: "Trickster", serif;
+ }
+
 hr { border: none; border-top: 1px solid; margin: 2em 0; }
 
 .footnotes { font-size: 0.8em; }
+/* Sticker box: a space to place images freely.
+   Children are positioned with top/left in %, so the layout scales with the box. */
+.sticker-box {
+  position: relative;
+  aspect-ratio: 2 / 1;   /* box height = half its width; change per box if needed */
+  margin: 2em 0;
+}
+
+.sticker-box img {
+  position: absolute;
+  max-width: none;       /* don't let the global img rule squash stickers */
+}
