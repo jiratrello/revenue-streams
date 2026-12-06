@@ -112,3 +112,10 @@ hr { border: none; border-top: 1px solid; margin: 2em 0; }
   position: absolute;
   max-width: none;       /* don't let the global img rule squash stickers */
 }
+
+hr {
+  border: none;
+  height: 10px;
+  margin: 2em 0;
+  background: url("assets/images/hr.png") 0 0 / 100% 100% no-repeat;
+}
