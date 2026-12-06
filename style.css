@@ -20,6 +20,16 @@ body {
   overflow-wrap: anywhere; /* let very long dash runs wrap instead of overflowing */
 }
 
+.content p.center {
+  text-align: center;
+}
+
+.content img.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .red {
   color: red;
 }
