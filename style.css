@@ -144,7 +144,7 @@ hr { border: none; border-top: 1px solid; margin: 2em 0; }
 
 hr {
   border: none;
-  height: 10px;
+  height: 36px;
   margin: 2em 0;
   background: url("assets/images/hr.png") 0 0 / 100% 100% no-repeat;
 }
