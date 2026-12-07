@@ -34,6 +34,14 @@ body {
   color: red;
 }
 
+.green {
+  color: green;
+}
+
+.rose {
+  color: #ff0080;
+}
+
 .rainbow {
   font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
   display: inline-block;
@@ -86,6 +94,27 @@ img {
   font-weight: normal;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Tangerine";
+  src: url("assets/fonts/Tangerine-Regular.ttf") format("truetype");
+  font-weight: normal;   /* 400 */
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tangerine";
+  src: url("assets/fonts/Tangerine-Bold.ttf") format("truetype");
+  font-weight: bold;     /* 700 */
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-tangerine {
+  font-family: "Tangerine", cursive;
+  font-size: 1.6em;
 }
 
 h1 { 
