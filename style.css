@@ -16,6 +16,10 @@ body {
   line-height: 1.55;
 }
 
+a {
+  color: blue;
+}
+
 .content p {
   overflow-wrap: anywhere; /* let very long dash runs wrap instead of overflowing */
 }
