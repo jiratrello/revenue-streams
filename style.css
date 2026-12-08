@@ -53,7 +53,6 @@ a {
 }
 
 .rainbow {
-  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
   display: inline-block;
   white-space: pre; /* keeps spaces from collapsing if you wrap a space */
   color: #f00;
