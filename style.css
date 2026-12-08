@@ -126,9 +126,9 @@ h1 {
   text-align: center;
  }
 
- h2 {
+ /*h2 {
   font-family: "Trickster", serif;
- }
+ }*/
 
 hr { border: none; border-top: 1px solid; margin: 2em 0; }
 
