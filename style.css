@@ -1,5 +1,5 @@
 body {
-  background: lightpink url(assets/images/backgrounds/eden_bg.png) center / cover no-repeat fixed;
+  background: white url(assets/images/backgrounds/eden_bg.png) center / cover no-repeat fixed;
   color: black;
 }
 
@@ -10,7 +10,7 @@ body {
   border-width: 80px 190px 115px 40px;
   border-image: url(assets/images/border.png) 80 190 115 40 round;
   /*background-color: #d0b4cb;*/
-  background-color: #fff;
+  background-color: white;
   background-clip: padding-box; /* stop the colour at the inner edge of the border */
   padding: 0 1rem; /* a little breathing room on small screens */
   line-height: 1.55;
