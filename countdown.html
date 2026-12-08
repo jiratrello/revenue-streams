@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almost there</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fffff;        /* deep ink blue */
+    --text: #000000;
+    --muted: #9aa6bf;
+    --red: #e3242b;
+    --red-dark: #8f1015;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Share Tech Mono", monospace;
+    overflow: hidden;
+  }
+
+  /* The whole countdown screen – fades away after the press */
+  #stage {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  #stage.leaving { opacity: 0; transform: scale(.92); }
+
+  #timer {
+    font-size: clamp(4.5rem, 20vw, 13rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: .9;
+  }
+  #hint { color: var(--muted); font-size: 1.15rem; min-height: 1.5em; }
+
+  /* ---- Big red button (pure CSS) ---- */
+  #bigButton {
+    width: clamp(160px, 42vw, 240px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #ff6b6b, var(--red) 45%, var(--red-dark));
+    box-shadow: 0 14px 0 #5c0a0d, 0 22px 40px rgba(0,0,0,.45);
+    color: #fff;
+    font: font: 400 1.5rem/1 "Share Tech Mono", monospace;
+    transition: transform .08s, box-shadow .08s, filter .3s;
+  }
+  #bigButton:active:not(:disabled) {
+    transform: translateY(12px);
+    box-shadow: 0 2px 0 #5c0a0d, 0 6px 14px rgba(0,0,0,.45);
+  }
+  #bigButton:disabled { filter: grayscale(1) brightness(.6); cursor: not-allowed; }
+  #bigButton.ready { animation: pulse 1.4s ease-in-out infinite; }
+  #bigButton:focus-visible { outline: 4px solid var(--text); outline-offset: 8px; }
+
+  /* Using your own picture instead? See the note in the HTML below. */
+  #bigButton.image {
+    background: url("big-red-button.png") center / contain no-repeat;
+    box-shadow: none;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  #confetti { position: fixed; inset: 0; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #bigButton.ready { animation: none; }
+    #stage { transition: opacity .3s; }
+  }
+</style>
+</head>
+<body>
+
+<main id="stage">
+  <div id="timer" aria-live="off">30:00</div>
+  <!--
+    To use your own button picture: add class="image" to the button below,
+    put your file next to this page as big-red-button.png (or change the
+    url() in the CSS), and delete the "Go" text inside the button.
+  -->
+  <button id="bigButton" disabled aria-label="Launch"></button>
+  <p id="hint" aria-live="polite"></p>
+</main>
+
+<canvas id="confetti"></canvas>
+
+<script>
+  /* ================= SETTINGS ================= */
+  const DURATION_MINUTES = 0.1;          // counts down from this when the page opens
+  const TARGET_DATE = null;             // or a fixed moment, e.g. "2026-12-31T18:00:00" (overrides the line above)
+  const NEXT_PAGE = "/revenue-streams.html";      // where people land after the confetti
+  const CONFETTI_TIME_MS = 2800;        // how long the celebration lasts before moving on
+  /* ============================================ */
+
+  const timerEl = document.getElementById("timer");
+  const button = document.getElementById("bigButton");
+  const hint = document.getElementById("hint");
+  const stage = document.getElementById("stage");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const endTime = TARGET_DATE
+    ? new Date(TARGET_DATE).getTime()
+    : Date.now() + DURATION_MINUTES * 60 * 1000;
+
+  function format(ms) {
+    const total = Math.max(0, Math.ceil(ms / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  }
+
+  function tick() {
+    const left = endTime - Date.now();
+    timerEl.textContent = format(left);
+    if (left <= 0) {
+      clearInterval(clock);
+      button.disabled = false;
+      button.classList.add("ready");
+      hint.textContent = "";
+      button.focus();
+    }
+  }
+  const clock = setInterval(tick, 250);
+  tick();
+
+  button.addEventListener("click", () => {
+    button.disabled = true;
+    button.classList.remove("ready");
+    stage.classList.add("leaving");
+    if (!reduceMotion) launchConfetti();
+    setTimeout(() => { window.location.href = NEXT_PAGE; },
+               reduceMotion ? 900 : CONFETTI_TIME_MS);
+  });
+
+  /* ---- Lightweight confetti (no libraries) ---- */
+  function launchConfetti() {
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.scale(dpr, dpr);
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+
+    const colors = ["#e3242b", "#ffd23f", "#3bceac", "#5b8cff", "#f2efe6", "#ff8fab"];
+    const pieces = [];
+        const cx = innerWidth / 2, cy = innerHeight / 2;
+    const corners = [
+      [0, 0], [innerWidth, 0],
+      [0, innerHeight], [innerWidth, innerHeight]
+    ];
+
+    for (let i = 0; i < 280; i++) {
+      const [x, y] = corners[i % 4];
+      const aim = Math.atan2(cy - y, cx - x);           // point toward the middle
+      const angle = aim + (Math.random() - .5) * 0.9;   // spread it out a bit
+      const speed = 10 + Math.random() * 16;
+      pieces.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - (y > 0 ? 6 : 0),  // extra lift from the bottom corners
+        w: 6 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        rot: Math.random() * Math.PI,
+        spin: (Math.random() - .5) * .4,
+        color: colors[i % colors.length]
+      });
+    }
+
+    const start = performance.now();
+    (function frame(now) {
+      const t = now - start;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.globalAlpha = Math.max(0, 1 - t / CONFETTI_TIME_MS);
+      for (const p of pieces) {
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.35;   // gravity
+        p.x += p.vx; p.y += p.vy; p.rot += p.spin;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.rot)));
+        ctx.restore();
+      }
+      if (t < CONFETTI_TIME_MS) requestAnimationFrame(frame);
+    })(start);
+  }
+</script>
+</body>
+</html>
