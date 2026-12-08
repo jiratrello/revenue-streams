@@ -171,7 +171,7 @@
     canvas.style.width = innerWidth + "px";
     canvas.style.height = innerHeight + "px";
 
-    const colors = ["#e3242b", "#ffd23f", "#3bceac", "#5b8cff", "#f2efe6", "#ff8fab"];
+    const colors = ["00ff00", "ffd700", "#ff4500", "#fe4eda", "#00ffff", "#ff8fab"];
     const pieces = [];
         const cx = innerWidth / 2, cy = innerHeight / 2;
     const corners = [
@@ -183,7 +183,7 @@
       const [x, y] = corners[i % 4];
       const aim = Math.atan2(cy - y, cx - x);           // point toward the middle
       const angle = aim + (Math.random() - .5) * 0.9;   // spread it out a bit
-      const speed = 10 + Math.random() * 16;
+      const speed = 10 + Math.random() * 10;
       pieces.push({
         x, y,
         vx: Math.cos(angle) * speed,
