@@ -8,25 +8,53 @@
     <link href="/style.css" rel="stylesheet" type="text/css" media="all">
 
     <style>
-        .content h1 {
-                font-size: 9rem;
+        .index h1 {
+                font-size: 15rem;
                 text-align: center;
+                margin: 0;
+                line-height: 1;
             }
-        body { background: url(assets/images/backgrounds/revenue-bg.jpg) top center / 100% 50% no-repeat,
-                           url(assets/images/backgrounds/streams-bg.jpg) bottom center / 100% 50% no-repeat; }
-        
-        .content p {
+        body {
+                background-image: url(assets/images/backgrounds/index_background.gif);
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+        }
+
+        body::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: url(assets/images/backgrounds/index_foreground.gif) center / cover no-repeat;
+                pointer-events: none;
+                z-index: 2;
+        }
+
+        .index {
+                position: relative;
+                margin: 0 auto;
+                padding: 1rem 2rem;
+                background-color: white;
+        }
+
+        .index p {
                 font-size: 1.4rem;
                 text-align: center;
+                margin-top: 1rem;
+                position: relative;
+                z-index: 3;
+        }
 
     </style>
 </head>
 
 <body>
-    <article class="content">
-        <h1>REVENUE</h1>
-        <p><a href="so-what-do-you-do.html">Play again</a></p>
-        <h1>STREAMS</h1>
+    <article class="index">
+        <h1>REVENUE<br>
+        STREAMS</h1>
+
+        <p><a href="so-what-do-you-do.html">Begin</a></p>
     </article>
 </body>
 
