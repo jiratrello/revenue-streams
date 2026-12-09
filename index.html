@@ -31,6 +31,21 @@
                 z-index: 2;
         }
 
+        body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: url(assets/images/stickers.svg) center / cover no-repeat;
+                pointer-events: none;
+                z-index: 4;
+                opacity: 0;
+                animation: stickers-pop-in 0s 15s forwards;
+        }
+
+        @keyframes stickers-pop-in {
+                to { opacity: 1; }
+        }
+
         .index {
                 position: relative;
                 margin: 0 auto;
