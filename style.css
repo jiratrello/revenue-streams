@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Changa+One&family=Freckle+Face&family=Irish+Grover&family=Redaction+50:wght@700&display=swap');
+
 body {
   background: white url(assets/images/backgrounds/eden_bg.png) center / cover no-repeat fixed;
   color: black;
@@ -126,9 +128,34 @@ img {
   font-size: 1.6em;
 }
 
+.changa-one-regular {
+  font-family: "Changa One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.freckle-face-regular {
+  font-family: "Freckle Face", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.irish-grover-regular {
+  font-family: "Irish Grover", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.redaction-50-bold {
+  font-family: "Redaction 50", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
 h1 { 
-  font-family: "Trickster", serif;
+  font-family: "Redaction 50", serif;
   text-align: center;
+  font-size: 3em;
  }
 
  /*h2 {
