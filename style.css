@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Changa+One&family=Freckle+Face&family=Irish+Grover&family=Redaction+50:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jacquarda+Bastarda+9&family=Redaction+50:wght@700&display=swap');
 
 body {
   background: white url(assets/images/backgrounds/eden_bg.png) center / cover no-repeat fixed;
@@ -100,50 +100,51 @@ img {
 }
 
 @font-face {
-  font-family: "Daubenton";
-  src: url("assets/fonts/daubentonwebfont.woff") format("woff");
+  font-family: "Alagard";
+  src: url("assets/fonts/Alagard.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Tangerine";
-  src: url("assets/fonts/Tangerine-Regular.ttf") format("truetype");
-  font-weight: normal;   /* 400 */
+  font-family: "Alkhemikal";
+  src: url("assets/fonts/Alkhemikal.ttf") format("truetype");
+  font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Tangerine";
-  src: url("assets/fonts/Tangerine-Bold.ttf") format("truetype");
-  font-weight: bold;     /* 700 */
+  font-family: "Cross Stitch Initials";
+  src: url("assets/fonts/CrossStitchInitials.ttf") format("truetype");
+  font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
-.font-tangerine {
-  font-family: "Tangerine", cursive;
-  font-size: 1.6em;
+@font-face {
+  font-family: "Cross Stitch Regular";
+  src: url("assets/fonts/CrossStitchRegular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
-.changa-one-regular {
-  font-family: "Changa One", sans-serif;
-  font-weight: 400;
+@font-face {
+  font-family: "GothicPixels";
+  src: url("assets/fonts/GothicPixels.ttf") format("truetype");
+  font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
-.freckle-face-regular {
-  font-family: "Freckle Face", system-ui;
-  font-weight: 400;
+@font-face {
+  font-family: "Pixelta";
+  src: url("assets/fonts/Pixelta.ttf") format("truetype");
+  font-weight: normal;
   font-style: normal;
-}
-
-.irish-grover-regular {
-  font-family: "Irish Grover", system-ui;
-  font-weight: 400;
-  font-style: normal;
+  font-display: swap;
 }
 
 .redaction-50-bold {
@@ -152,8 +153,14 @@ img {
   font-style: normal;
 }
 
+.jacquarda-bastarda-9-regular {
+  font-family: "Jacquarda Bastarda 9", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
 h1 { 
-  font-family: "Redaction 50", serif;
+  font-family: "Pixelta", serif;
   text-align: center;
   font-size: 3em;
  }
