@@ -91,53 +91,6 @@ img {
   object-fit: contain;
 }
 
-@font-face {
-  font-family: "Trickster";
-  src: url("assets/fonts/Trickster-Regular.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Alagard";
-  src: url("assets/fonts/Alagard.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Alkhemikal";
-  src: url("assets/fonts/Alkhemikal.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Cross Stitch Initials";
-  src: url("assets/fonts/CrossStitchInitials.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Cross Stitch Regular";
-  src: url("assets/fonts/CrossStitchRegular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "GothicPixels";
-  src: url("assets/fonts/GothicPixels.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
 
 @font-face {
   font-family: "Pixelta";
@@ -153,14 +106,8 @@ img {
   font-style: normal;
 }
 
-.jacquarda-bastarda-9-regular {
-  font-family: "Jacquarda Bastarda 9", serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
 h1 { 
-  font-family: "Pixelta", serif;
+  font-family: "Times New Roman", serif;
   text-align: center;
   font-size: 3em;
  }
